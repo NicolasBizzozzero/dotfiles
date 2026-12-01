@@ -1,0 +1,21 @@
+# Sorts TwitterMonitor's new saved posts into categories and draws them
+# into ~/work/projects/TwitterMonitor/data/by-category/ (main.py categorize,
+# see that project's README). Started after each successful nightly sync
+# (monitor-sync@TwitterMonitor.service.d/categorize.conf), or by hand:
+#   systemctl --user start twittermonitor-categorize
+#   journalctl --user -u twittermonitor-categorize
+# Needs Ollama running (sudo systemctl enable --now ollama) and the model
+# named in the project's config.ini.
+[Unit]
+Description=TwitterMonitor: sort new posts into categories
+ConditionPathExists=%h/work/projects/TwitterMonitor/main.py
+
+[Service]
+Type=oneshot
+# Progress lines reach the journal as they are printed, not in blocks
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/work/projects/TwitterMonitor/.venv/bin/python %h/work/projects/TwitterMonitor/main.py categorize
+ExecStopPost=/bin/sh -c '[ "$$SERVICE_RESULT" = success ] || notify-send --urgency=critical --app-name=TwitterMonitor "TwitterMonitor: categorize failed" "journalctl --user -u twittermonitor-categorize"'
+# The first run sorts the whole archive and takes hours: stay out of the way
+Nice=10
+IOSchedulingClass=idle
