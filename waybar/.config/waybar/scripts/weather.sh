@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 #
-# weather.sh - current weather for the waybar `custom/weather` module (Wi-Fi name or ipinfo.io + wttr.in)
+# weather.sh - current weather for the waybar `custom/weather` module (Wi-Fi name or ipinfo.io + Open-Meteo)
 #
 # Usage:
 #   weather.sh status   JSON for waybar: weather icon, temperature and city
 #   weather.sh pad      JSON for waybar's custom/weather-pad: blank room before the center group
 #   weather.sh city     the city, then on a second line how it was found: wifi, ip or default
+#
+# What leaves the computer: nothing to ipinfo.io on a known Wi-Fi (see below);
+# the city name to Open-Meteo's geocoder, once per city (PLACES keeps the
+# answer); then every half hour the city's coordinates to Open-Meteo's
+# forecast. Open-Meteo is free and needs no key. wttr.in was used until
+# December 2026, when it answered "weather data source not available" for days.
 
 # Known Wi-Fi networks (SSID) and their city. They come first: on one of them,
 # the city is exact and nothing is sent to ipinfo.io. ipinfo.io guesses the city
@@ -24,6 +30,8 @@ DEFAULT_CITY="Chelles"
 # home: "-12°C Vaires-sur-Marne". A longer city moves the date a little
 LAST_TEXT="${XDG_RUNTIME_DIR:-/tmp}/waybar-weather"
 WEATHER_WIDTH=22
+# Coordinates of the cities already looked up, one "city<TAB>latitude<TAB>longitude" per line
+PLACES="${XDG_CACHE_HOME:-$HOME/.cache}/waybar-weather-places"
 
 usage() { sed -n 's/^#   /  /p' "$0" >&2; }
 
@@ -46,30 +54,57 @@ find_city() {
     fi
 }
 
+# Print "latitude longitude" of a city: from PLACES, else from Open-Meteo's
+# geocoder (the most populated town of that name), then kept in PLACES.
+coordinates() {
+    local city=$1 place
+    place=$(awk -F '\t' -v city="$city" '$1 == city { print $2, $3; exit }' "$PLACES" 2>/dev/null)
+    if [[ -z $place ]]; then
+        place=$(curl -s -f -m 5 -G https://geocoding-api.open-meteo.com/v1/search \
+            --data-urlencode "name=$city" -d count=1 2>/dev/null |
+            jq -r '.results[0] // empty | "\(.latitude) \(.longitude)"' 2>/dev/null)
+        [[ -n $place ]] || return 1
+        mkdir -p "${PLACES%/*}"
+        printf '%s\t%s\t%s\n' "$city" "${place% *}" "${place#* }" >> "$PLACES"
+    fi
+    printf '%s\n' "$place"
+}
+
+# Print the weather icon and the temperature of a city, such as "⛅️ +7°C". The
+# icons are the ones wttr.in drew, picked from the WMO weather code.
+current_weather() {
+    local place
+    place=$(coordinates "$1") || return 1
+    curl -s -f -m 5 -G https://api.open-meteo.com/v1/forecast \
+        -d "latitude=${place% *}" -d "longitude=${place#* }" \
+        -d current=temperature_2m,weather_code 2>/dev/null |
+        jq -r '
+            def icon:
+                if IN(0, 1) then "☀️"
+                elif . == 2 then "⛅️"
+                elif . == 3 then "☁️"
+                elif IN(45, 48) then "🌫"
+                elif IN(51, 53, 61, 80) then "🌦"
+                elif IN(55, 56, 57, 63, 65, 66, 67, 81, 82) then "🌧"
+                elif IN(71, 77, 85) then "🌨"
+                elif IN(73, 75, 86) then "❄️"
+                elif . == 95 then "🌩"
+                elif IN(96, 99) then "⛈"
+                else "✨" end;
+            # Zero has no sign, other temperatures have one: +7°C, -3°C
+            def temperature:
+                round | if . > 0 then "+\(.)°C" elif . == 0 then "0°C" else "\(.)°C" end;
+            .current // empty
+            | "\(.weather_code | icon) \(.temperature_2m | temperature)"' 2>/dev/null
+}
+
 status() {
-    local city
+    local city weather text
     city=$(find_city | head -n 1)
-
-    # (Optional) If you want to force the city name to be ALL CAPS, uncomment the line below:
-    # city="${city^^}"
-
-    # Replace any spaces in the city name with '+' for the URL
-    local formatted_city
-    formatted_city=$(echo "$city" | tr ' ' '+')
-
-    # Fetch ONLY the weather Icon (%c) and Temp (%t)
-    local weather text
-    weather=$(curl -s -f -m 5 -H 'Accept-Language: fr' "https://wttr.in/${formatted_city}?format=%c+%t" 2>/dev/null)
-    # wttr pads the icon with trailing spaces: keep a single one
-    weather=$(echo "$weather" | tr -s ' ')
-    # Zero has no sign: wttr writes +0°C, -0°C, or even +-0°C
-    weather=$(echo "$weather" | sed -E 's/[+-]+0°/0°/')
-
-    # Output validation and manual string assembly
-    if [[ -z "$weather" ]] || [[ "$weather" == *"Unknown"* ]]; then
+    weather=$(current_weather "$city")
+    if [[ -z $weather ]]; then
         text="󰖐 N/A"
     else
-        # Stitch the weather and our perfectly capitalized city variable together
         text="$weather $city"
     fi
     jq -c -n --arg text "$text" '{text: $text}'
