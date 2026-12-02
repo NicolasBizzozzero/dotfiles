@@ -1,0 +1,18 @@
+# Fetches the profile picture of each new TwitterMonitor author, once, into
+# ~/work/projects/TwitterMonitor/data/profile-pictures/ (main.py
+# profile-pictures, see that project's README). Started after each
+# successful nightly sync (monitor-sync@TwitterMonitor.service.d/after-sync.conf),
+# before the categorize run that draws the posts, or by hand:
+#   systemctl --user start twittermonitor-profile-pictures
+#   journalctl --user -u twittermonitor-profile-pictures
+[Unit]
+Description=TwitterMonitor: fetch new authors' profile pictures
+ConditionPathExists=%h/work/projects/TwitterMonitor/main.py
+
+[Service]
+Type=oneshot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/work/projects/TwitterMonitor/.venv/bin/python %h/work/projects/TwitterMonitor/main.py profile-pictures
+ExecStopPost=/bin/sh -c '[ "$$SERVICE_RESULT" = success ] || notify-send --urgency=critical --app-name=TwitterMonitor "TwitterMonitor: profile pictures failed" "journalctl --user -u twittermonitor-profile-pictures"'
+Nice=10
+IOSchedulingClass=idle

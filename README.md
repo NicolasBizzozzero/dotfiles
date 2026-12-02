@@ -124,8 +124,9 @@ $ systemctl --user list-timers 'monitor-sync@*'        # last and next run
 $ journalctl --user -u monitor-sync@InstaMonitor       # what a run printed
 $ systemctl --user start monitor-sync@TwitterMonitor   # sync now (never twice at once)
 ```
-After a successful TwitterMonitor sync, `twittermonitor-categorize.service` sorts the new posts into categories with a local model (Ollama) and draws them into the project's `data/by-category/` (`main.py categorize`). The drop-in `monitor-sync@TwitterMonitor.service.d/categorize.conf` starts it with `OnSuccess=`, so InstaMonitor is not affected. It has its own failure notification.
+After a successful TwitterMonitor sync, two services run in turn. `twittermonitor-profile-pictures.service` fetches the new authors' profile pictures into the project's `data/profile-pictures/` (`main.py profile-pictures`). Then `twittermonitor-categorize.service` sorts the new posts into categories with a local model (Ollama) and draws them into `data/by-category/` (`main.py categorize`). The drop-in `monitor-sync@TwitterMonitor.service.d/after-sync.conf` starts both with `OnSuccess=`, so InstaMonitor is not affected. The sorting is ordered after the pictures, but still runs if fetching them failed. Each service has its own failure notification.
 ```bash
+$ journalctl --user -u twittermonitor-profile-pictures  # what the last picture fetch printed
 $ journalctl --user -u twittermonitor-categorize       # what the last sort printed
 $ systemctl --user start twittermonitor-categorize     # sort now (never twice at once)
 ```

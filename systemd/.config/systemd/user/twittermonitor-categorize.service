@@ -1,7 +1,8 @@
 # Sorts TwitterMonitor's new saved posts into categories and draws them
 # into ~/work/projects/TwitterMonitor/data/by-category/ (main.py categorize,
 # see that project's README). Started after each successful nightly sync
-# (monitor-sync@TwitterMonitor.service.d/categorize.conf), or by hand:
+# (monitor-sync@TwitterMonitor.service.d/after-sync.conf), once the profile
+# pictures are fetched, or by hand:
 #   systemctl --user start twittermonitor-categorize
 #   journalctl --user -u twittermonitor-categorize
 # Needs Ollama running (sudo systemctl enable --now ollama) and the model
@@ -9,6 +10,9 @@
 [Unit]
 Description=TwitterMonitor: sort new posts into categories
 ConditionPathExists=%h/work/projects/TwitterMonitor/main.py
+# Draw with the pictures fetched tonight. Ordering only: a failed fetch
+# does not stop the sorting.
+After=twittermonitor-profile-pictures.service
 
 [Service]
 Type=oneshot
