@@ -43,6 +43,11 @@ export W3M_DIR="$XDG_DATA_HOME/w3m"
 export WINEPREFIX="$XDG_DATA_HOME/wine"
 # A history is state, not cache: ~/scripts/system/clean_caches.sh empties ~/.cache
 export LESSHISTFILE="$XDG_STATE_HOME/less/history"
+# The Python REPL's history, instead of ~/.python_history (Python 3.13 and
+# later). Python does not create the folder: without it, the history is
+# silently not saved
+export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+[[ -d "$XDG_STATE_HOME/python" ]] || mkdir -p "$XDG_STATE_HOME/python"
 
 export ZDOTDIR="$HOME/.config/zsh"
 
