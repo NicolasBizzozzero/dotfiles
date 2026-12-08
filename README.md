@@ -90,7 +90,7 @@ Waybar's weather module (also used by the voice assistant) finds the city from t
 `kitty` is the terminal emulator. `neovim` is the main text editor, with `nano` kept around for quick edits.
 
 ### Development
-`git` and `ssh` cover version control and remote access. `python` holds general Python configuration, and `jupyter` configures Jupyter and IPython for notebook work. `claude` holds the settings for Claude Code, and three subagents shared by every project (`.config/claude/agents/`). Each has one task, returns a short report in a fixed format, and never fixes anything itself:
+`git` and `ssh` cover version control and remote access. `python` holds the file the Python prompt runs when it starts (`PYTHONSTARTUP`): common imports ready, the virtualenv's name in the prompt, results shown by rich, and better_exceptions' tracebacks with values for what is typed at the prompt too. `jupyter` configures Jupyter and IPython for notebook work. `claude` holds the settings for Claude Code, and three subagents shared by every project (`.config/claude/agents/`). Each has one task, returns a short report in a fixed format, and never fixes anything itself:
 - `reviewer` reads a change before a commit and gives a verdict with its findings. Read-only, on Opus.
 - `tester` runs a project's tests, linter and formatter check, or tries a script in a throwaway folder. On Sonnet.
 - `sysadmin` diagnoses the computer from its logs and gives the commands to paste. Read-only, on Sonnet.

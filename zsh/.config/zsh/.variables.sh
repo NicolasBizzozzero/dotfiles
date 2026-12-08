@@ -12,7 +12,12 @@ export NODE_PATH="$XDG_DATA_HOME/node/node_modules"
 export NVM_DIR="$XDG_DATA_HOME/nvm"
 
 # --- Python / Data Science ---
+# Tracebacks show the value of each name in the failing line
+# (python-better-exceptions, system Python only: not in virtualenvs)
 export BETTER_EXCEPTIONS=1
+# Run by the Python prompt when it starts: imports, rich results, and
+# better_exceptions for what is typed at the prompt
+export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/startup.py"
 
 # --- App Configs (XDG Workarounds) ---
 export DOCKER_BUILDKIT=1
