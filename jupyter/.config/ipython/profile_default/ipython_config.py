@@ -26,3 +26,12 @@ c.TerminalInteractiveShell.editing_mode = "vi"
 c.TerminalInteractiveShell.confirm_exit = False
 # kitty shows 24-bit colours: the highlighting gets its exact ones
 c.TerminalInteractiveShell.true_color = True
+# Typing ( [ { or a quote adds the closing one after the cursor
+c.TerminalInteractiveShell.auto_match = True
+# What is typed is formatted by black when Enter runs it. Without black (an
+# IPython installed in a virtualenv), it is run as typed: IPython ignores
+# formatting errors
+c.TerminalInteractiveShell.autoformatter = "black"
+# An assignment shows the value it gave, `x = 5` as Out: 5. Terminal only:
+# in a notebook, `df = pd.read_csv(...)` would print the whole table
+c.TerminalInteractiveShell.ast_node_interactivity = "last_expr_or_assign"

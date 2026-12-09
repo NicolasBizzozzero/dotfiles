@@ -1,0 +1,14 @@
+# Keeps the package lists in ~/.dotfiles/system/ in step with what is
+# installed, after each transaction that installs or removes a package (yay's
+# included). An upgrade changes neither list. The work is done by
+# /usr/local/sbin/dotfiles-package-lists.
+[Trigger]
+Operation = Install
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Updating the package lists in ~/.dotfiles...
+When = PostTransaction
+Exec = /usr/local/sbin/dotfiles-package-lists

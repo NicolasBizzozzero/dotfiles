@@ -9,7 +9,6 @@ clion-jre
 clion-lldb
 dnslookup
 find-the-command
-gallery-dl
 jdownloader2
 kaggle-api
 murmurs
@@ -28,4 +27,3 @@ vocal-assistant
 webstorm
 wlogout
 yay
-zotero

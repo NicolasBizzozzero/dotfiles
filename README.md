@@ -14,7 +14,7 @@ Running `install.sh` stows everything at once and enables the services the machi
 ## Outside the home directory
 `system/` holds what _GNU Stow_ can't place, as reference copies for a new machine:
 - `system/etc/`: files added or edited in `/etc`, to copy back by hand with `sudo cp`. `system/usr/local/sbin/` likewise, for `/usr/local/sbin`. Do `pacman.conf` first: some packages come from multilib.
-- `system/packages.txt` and `system/packages-aur.txt`: explicitly installed packages, refreshed with `pacman -Qqen` and `pacman -Qqem`.
+- `system/packages.txt` and `system/packages-aur.txt`: explicitly installed packages (`pacman -Qqen` and `pacman -Qqem`). A pacman hook, `system/etc/pacman.d/hooks/dotfiles-package-lists.hook`, rewrites them after each install or removal, yay's included, by running `system/usr/local/sbin/dotfiles-package-lists` as the owner of the dotfiles. Committing them stays manual.
 - `system/crontab`: installed by `install.sh` when there is no crontab yet.
 
 ```bash

@@ -1,0 +1,32 @@
+#!/bin/bash
+# dotfiles-package-lists: write the explicitly installed packages into
+# ~/.dotfiles/system/: packages.txt for the official repositories,
+# packages-aur.txt for the rest (AUR). Run by pacman after each transaction
+# that installs or removes a package, yay's included, which go through pacman:
+# /etc/pacman.d/hooks/dotfiles-package-lists.hook. Committing the lists stays
+# manual. Never fails: a pacman transaction must not stop on this.
+set -uo pipefail
+DIR=/home/johnlocke/.dotfiles/system
+[[ -d $DIR ]] || exit 0
+
+# pacman runs hooks as root: write as the owner of the dotfiles, so the files
+# stay theirs
+OWNER=$(stat -c %U "$DIR")
+if [[ $(id -un) != "$OWNER" ]]; then
+    exec runuser -u "$OWNER" -- "$0" "$@"
+fi
+
+# write FILE QUERY: the list is replaced whole, or left as it was
+write() {
+    local file=$DIR/$1
+    pacman "$2" > "$file.part"
+    # pacman -Q exits 1 when no package matches: an empty list is still a list
+    if (( $? <= 1 )); then
+        mv "$file.part" "$file"
+    else
+        rm -f "$file.part"
+    fi
+}
+write packages.txt -Qqen
+write packages-aur.txt -Qqem
+exit 0

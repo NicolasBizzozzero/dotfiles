@@ -10,6 +10,7 @@ bluez-utils
 btrfs-progs
 cava
 chafa
+cloc
 cpupower
 cronie
 cups
@@ -29,10 +30,12 @@ feh
 firefox
 firefox-i18n-fr
 fzf
+gallery-dl
 gamemode
 geoclue
 gimp
 git
+git-filter-repo
 git-lfs
 github-cli
 go
@@ -51,6 +54,7 @@ imagemagick
 imv
 intel-media-driver
 intel-ucode
+ipp-usb
 ipython
 iwd
 jdk-openjdk
@@ -64,6 +68,7 @@ lib32-gamemode
 lib32-vulkan-intel
 libnotify
 libpulse
+libreoffice-fresh
 libva-utils
 libxmp
 linux
@@ -85,6 +90,7 @@ neovim
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
+nss-mdns
 nvidia-open-dkms
 nvidia-utils
 obs-studio
@@ -94,6 +100,7 @@ opusfile
 osm-gps-map
 pacman-contrib
 pamixer
+pandoc-cli
 pipewire
 pipewire-alsa
 pipewire-jack
@@ -103,14 +110,21 @@ polkit-kde-agent
 poppler
 power-profiles-daemon
 powertop
+pre-commit
 protonmail-bridge-core
 python-better-exceptions
 python-black
 python-docutils
+python-lz4
+python-matplotlib
 python-myst-parser
+python-netcdf4
 python-pillow
 python-pipx
 python-poetry
+python-pykeepass
+python-scipy
+python-textdistance
 qt6-wayland
 rclone
 rebuild-detector
@@ -118,6 +132,8 @@ resvg
 ripgrep
 rofi
 rsync
+ruff
+shellcheck
 slurp
 smartmontools
 sof-firmware
@@ -125,6 +141,10 @@ starship
 steam
 stow
 swig
+texlive-basic
+texlive-bin
+texlive-doc
+texlive-latexextra
 thermald
 thunderbird
 tmux
@@ -161,6 +181,7 @@ yazi
 yt-dlp
 zeal
 zip
+zotero
 zoxide
 zram-generator
 zsh
