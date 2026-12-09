@@ -91,18 +91,22 @@ def _better_exceptions_at_the_prompt():
     """Let better_exceptions read the lines typed at the prompt.
 
     better_exceptions (python-better-exceptions, on when BETTER_EXCEPTIONS
-    is set) shows the value of each name in the line that failed. It reads
-    that line from linecache, by file name. Since Python 3.13 the prompt
-    keeps what was typed elsewhere in linecache, by code object, so
-    better_exceptions finds nothing for "<python-input-3>" and shows a
-    traceback without any line at all. Before it formats one, this copies
-    the lines typed under the name it asks for.
+    is set; in virtualenvs through ~/.config/python/site/sitecustomize.py)
+    shows the value of each name in the line that failed. It reads that line
+    from linecache, by file name. Since Python 3.13 the prompt keeps what
+    was typed elsewhere in linecache, by code object, so better_exceptions
+    finds nothing for "<python-input-3>" and shows a traceback without any
+    line at all. Before it formats one, this copies the lines typed under
+    the name it asks for.
+
+    Python's own traceback reads them by itself, and does not go through
+    sys.excepthook: this only wraps one that something replaced.
     """
     import linecache
     import sys
 
     better_exceptions = sys.excepthook
-    if getattr(better_exceptions, "__module__", None) != "better_exceptions":
+    if better_exceptions is sys.__excepthook__:
         return
     # Private, added in 3.13: may change in a later version
     lines_of = getattr(linecache, "_getlines_from_code", None)

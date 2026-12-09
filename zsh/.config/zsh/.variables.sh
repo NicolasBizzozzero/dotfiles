@@ -13,8 +13,12 @@ export NVM_DIR="$XDG_DATA_HOME/nvm"
 
 # --- Python / Data Science ---
 # Tracebacks show the value of each name in the failing line
-# (python-better-exceptions, system Python only: not in virtualenvs)
+# (python-better-exceptions)
 export BETTER_EXCEPTIONS=1
+# Every Python started from a terminal imports ~/.config/python/site/
+# sitecustomize.py, virtualenvs included: better_exceptions there too
+[[ ":$PYTHONPATH:" == *":$XDG_CONFIG_HOME/python/site:"* ]] ||
+    export PYTHONPATH="$XDG_CONFIG_HOME/python/site${PYTHONPATH:+:$PYTHONPATH}"
 # Run by the Python prompt when it starts: imports, rich results, and
 # better_exceptions for what is typed at the prompt
 export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/startup.py"

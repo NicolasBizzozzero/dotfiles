@@ -59,6 +59,7 @@ jq
 jupyterlab
 keepassxc
 kitty
+less
 lib32-gamemode
 lib32-vulkan-intel
 libnotify
