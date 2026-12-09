@@ -114,6 +114,7 @@ pre-commit
 protonmail-bridge-core
 python-better-exceptions
 python-black
+python-brotli
 python-docutils
 python-lz4
 python-matplotlib
@@ -125,6 +126,7 @@ python-poetry
 python-pykeepass
 python-scipy
 python-textdistance
+python-zstandard
 qt6-wayland
 rclone
 rebuild-detector
