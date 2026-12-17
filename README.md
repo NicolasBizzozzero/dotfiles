@@ -75,7 +75,7 @@ Fixes for bugs that are not mine, to remove once the bug is fixed upstream. Each
 A quick tour of the software behind each package, grouped by what it's used for.
 
 ### Desktop
-The system runs Hyprland (`hypr`) as the window manager, with `waybar` as the status bar, `mako` for notifications (small, warm grey with light beige text; gone after 5 s, 10 s for a failed nightly job, and back with `makoctl restore`), and `rofi` as the application launcher. `gtk` holds the GTK toolkit theming, and `xdg` carries desktop-wide defaults such as default applications and user directories.
+The system runs Hyprland (`hypr`) as the window manager, with `waybar` as the status bar, `mako` for notifications (compact, opaque dark grey with light beige text; gone after 5 s, 10 s for a failed nightly job, and back with `makoctl restore`), and `rofi` as the application launcher. `gtk` holds the GTK toolkit theming, and `xdg` carries desktop-wide defaults such as default applications and user directories.
 
 Waybar's Bluetooth module (right click: on/off, also used by the voice assistant) keeps its state across reboots. Off is an rfkill block, which systemd-rfkill restores at boot. On is restored at login by `bluetooth.sh restore`, from Hyprland's autostart: BlueZ is meant to power the adapter on at boot, but on this laptop that fails every time.
 

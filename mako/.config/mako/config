@@ -1,12 +1,12 @@
-# --- Mako Config: small, warm grey, one light beige for all text ---
+# --- Mako Config: compact, opaque dark grey, one light beige for all text ---
 
 # Appearance
 font=JetBrainsMono Nerd Font 10
-# A warm dark grey, a little lighter than black
-background-color=#2b2926f2
+# A neutral dark grey, opaque: nothing shows through
+background-color=#262626ff
 # One colour for all text: a light beige, softer on the eyes than white
 text-color=#e0d4bc
-border-color=#6b645a
+border-color=#5c5c5c
 border-size=1
 border-radius=2
 progress-color=over #e0d4bc30
@@ -14,9 +14,9 @@ icons=1
 max-icon-size=24
 format=<b>%s</b>\n%b
 
-# Layout: small. A longer text wraps onto the next lines, up to the height;
-# mako cannot scroll text sideways
-width=260
+# Layout: thin padding. A longer text wraps onto the next lines, up to the
+# height; mako cannot scroll text sideways
+width=380
 height=120
 margin=8
 padding=6,10
