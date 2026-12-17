@@ -126,6 +126,7 @@ python-poetry
 python-pykeepass
 python-scipy
 python-textdistance
+python-z3-solver
 python-zstandard
 qt6-wayland
 rclone

@@ -15,6 +15,7 @@ murmurs
 pycharm-professional
 python-apscheduler
 python-pywal
+python-rustworkx
 qobine
 rivalcfg
 rofi-zeal-git
