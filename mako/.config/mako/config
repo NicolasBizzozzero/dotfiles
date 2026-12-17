@@ -16,10 +16,10 @@ format=<b>%s</b>\n%b
 
 # Layout: thin padding. A longer text wraps onto the next lines, up to the
 # height; mako cannot scroll text sideways
-width=380
+width=340
 height=120
 margin=8
-padding=6,10
+padding=9,10
 
 # Positioning
 layer=overlay
