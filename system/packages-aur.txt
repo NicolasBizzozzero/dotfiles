@@ -1,6 +1,7 @@
 alarm_clock
 arch-manwarn
 archlinux-java-run
+bluehour
 claude-code
 clion
 clion-cmake
