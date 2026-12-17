@@ -51,7 +51,17 @@
         "show-special": false,
         "on-click": "activate",
         "format": "{name}",
-        "sort-by-number": true
+        "sort-by-number": true,
+        // Shown when hovering a workspace; the others show their number
+        "tooltips": {
+            "1": "main",
+            "2": "web",
+            "3": "code",
+            "8": "password",
+            "9": "media",
+            "10": "mail",
+            "default": "{name}"
+        }
     },
 
     "tray": {
