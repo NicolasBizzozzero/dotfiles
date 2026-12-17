@@ -15,6 +15,8 @@
 # ff opaque). Wherever a color goes, you may also write a role's name
 # ("accent"), and either may be followed by / and an alpha factor from 0
 # to 1: "text / 0.5" is the text color at half its opacity.
+# "mix(background, accent, 0.15)" is the background with 15% of the accent
+# blended in: the look of the accent at 15% over it, but opaque.
 
 
 # Where things are. ~ and $VARIABLES are expanded.
@@ -91,6 +93,9 @@ window_border = "accent / 0.933"
 window_border_end = "accent_alt / 0.933"
 notification_border = "accent"
 notification_progress = "accent / 0.188"
+# The notifications' background: the dark grey, tinted with the accent.
+# Opaque, so nothing shows through, and dark enough for the text.
+notification_background = "mix(background, accent, 0.15)"
 # The status bar. Waybar gets every role, as @bh_NAME, so its style sheet
 # keeps no color of its own. The workspace buttons and the tooltip border
 # follow the accent; everything else is fixed.
@@ -137,6 +142,7 @@ window_border = "#33ccffee"
 window_border_end = "#00ff99ee"
 notification_border = "border"
 notification_progress = "text / 0.188"
+notification_background = "background"
 # Waybar's workspace buttons and tooltip border, as they were before
 # BlueHour.
 tooltip_border = "#11111b"
@@ -292,7 +298,7 @@ progress_operator = "over"
 reload_command = "makoctl reload"
 
 [notifications.colors]
-background = "background"           # default: "background"
+background = "notification_background"  # default: "background"
 text = "text"                       # default: "text"
 border = "notification_border"      # default: "accent"
 progress = "notification_progress"  # default: "accent / 0.19"

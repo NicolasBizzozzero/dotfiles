@@ -20,6 +20,7 @@
 @define-color bh_window_border_end rgba(0, 255, 153, 0.933);
 @define-color bh_notification_border #5c5c5c;
 @define-color bh_notification_progress rgba(224, 212, 188, 0.188);
+@define-color bh_notification_background #262626;
 @define-color bh_bar_background rgba(0, 0, 0, 0.851);
 @define-color bh_bar_text #ffffff;
 @define-color bh_bar_focus_background #000000;
