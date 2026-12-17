@@ -34,7 +34,8 @@ The machine this runs on, roughly the way `fastfetch`/`neofetch` would summarize
 | Notification daemon | Mako | `mako` |
 | Login / display manager | ly | - |
 | Screen locker | Hyprlock | - |
-| Cursor theme | Catppuccin Mocha Mauve | `hypr`, `gtk` (theme installed by `install.sh`) |
+| Cursor theme | Catppuccin Mocha (Mauve by default, the wallpaper's accent with BlueHour) | `hypr`, `gtk`, `bluehour` (themes in `~/.config/bluehour/cursors`) |
+| Colors from the wallpaper | BlueHour (`~/work/projects/BlueHour`) | `bluehour` |
 | Password manager / keyring | KeePassXC | `keepassxc` |
 | Alarm clock | alarm_clock | `alarm_clock` |
 | Power / fan profiles | TUXEDO Control Center | `tuxedo` (profiles applied with `sudo ~/.config/tuxedo/apply.sh`, no GUI needed) |
@@ -76,6 +77,8 @@ A quick tour of the software behind each package, grouped by what it's used for.
 
 ### Desktop
 The system runs Hyprland (`hypr`) as the window manager, with `waybar` as the status bar, `mako` for notifications (compact, opaque dark grey with light beige text; gone after 5 s, 10 s for a failed nightly job, and back with `makoctl restore`), and `rofi` as the application launcher. `gtk` holds the GTK toolkit theming, and `xdg` carries desktop-wide defaults such as default applications and user directories.
+
+`bluehour` is the config of BlueHour (`~/work/projects/BlueHour`, the `blue_hour` command), which recolors the window borders, Waybar, mako and the cursor to match the wallpaper: it picks the nearest of the 14 Catppuccin Mocha accents, and keeps the background and text colors fixed. Its `defaults/` holds the default theme's color files, the ones `install.sh` puts in `~/.local/state/bluehour/theme/` for the programs to import; copying them back restores the default colors, with or without BlueHour. `~/.config/bluehour` must be a real folder, not a stow link: its `cursors/` holds every cursor theme (Mauve from `install.sh`, the others downloaded by hand, see BlueHour's README), out of this repository, each linked into `~/.local/share/icons`.
 
 Waybar's Bluetooth module (right click: on/off, also used by the voice assistant) keeps its state across reboots. Off is an rfkill block, which systemd-rfkill restores at boot. On is restored at login by `bluetooth.sh restore`, from Hyprland's autostart: BlueZ is meant to power the adapter on at boot, but on this laptop that fails every time.
 

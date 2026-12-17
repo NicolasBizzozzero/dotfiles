@@ -2,6 +2,10 @@
 
 # Stow config files in home directory
 stow alarm_clock
+# A real folder, not a link into this repo: the downloaded cursors go in
+# its cursors/ and must stay out of it
+mkdir -p ~/.config/bluehour/cursors
+stow bluehour
 stow claude
 stow environment
 stow fastfetch
@@ -43,18 +47,23 @@ stow zsh
 mkdir -p ~/.config/mpd/playlists ~/musics
 
 # Cursor theme (Catppuccin Mocha Mauve, xcursor + hyprcursor), not packaged in
-# the official repos: install the upstream release for the user
+# the official repos: install the upstream release for the user. Every cursor
+# theme lives in ~/.config/bluehour/cursors (out of this repo), linked into
+# ~/.local/share/icons where programs look; BlueHour's README downloads the
+# other accents' cursors the same way
 CURSOR=catppuccin-mocha-mauve-cursors
-if [ ! -d ~/.local/share/icons/$CURSOR ]; then
-    mkdir -p ~/.local/share/icons
+CURSORS=~/.config/bluehour/cursors
+if [ ! -d $CURSORS/$CURSOR ]; then
     curl -sL -o /tmp/$CURSOR.zip \
         https://github.com/catppuccin/cursors/releases/download/v2.0.0/$CURSOR.zip &&
-        python3 -c "import zipfile, os; zipfile.ZipFile('/tmp/$CURSOR.zip').extractall(os.path.expanduser('~/.local/share/icons'))"
+        python3 -c "import zipfile, os; zipfile.ZipFile('/tmp/$CURSOR.zip').extractall(os.path.expanduser('$CURSORS'))"
     rm -f /tmp/$CURSOR.zip
 fi
+mkdir -p ~/.local/share/icons
+[ -e ~/.local/share/icons/$CURSOR ] || ln -s $CURSORS/$CURSOR ~/.local/share/icons/$CURSOR
 # The text (I-beam) cursor is drawn too tall: 24px instead of 32px at size 24
 # (hyprcursor: pixel size = size / nominal_size, 24 / 1.0 = 24)
-python3 - "$HOME/.local/share/icons/$CURSOR/hyprcursors/text.hlc" <<'PY'
+python3 - "$CURSORS/$CURSOR/hyprcursors/text.hlc" <<'PY'
 import os, re, sys, zipfile
 path = sys.argv[1]
 with zipfile.ZipFile(path) as z:
@@ -65,6 +74,13 @@ with zipfile.ZipFile(path + ".new", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(name, data)
 os.replace(path + ".new", path)
 PY
+
+# The color files Hyprland, Waybar and mako take from BlueHour
+# (~/work/projects/BlueHour). Waybar and mako refuse to start when one is
+# missing: start from the default theme's, which BlueHour replaces once
+# installed
+mkdir -p ~/.local/state/bluehour/theme
+cp -n ~/.config/bluehour/defaults/* ~/.local/state/bluehour/theme/
 
 # Services
 systemctl --user daemon-reload

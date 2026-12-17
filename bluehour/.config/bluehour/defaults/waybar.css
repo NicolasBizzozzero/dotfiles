@@ -1,0 +1,22 @@
+/*
+ * Written by BlueHour 0.1.0 for the theme 'default'.
+ * Do not edit: the next run replaces it. Change the colors in
+ * ~/.config/bluehour/config.toml instead.
+ */
+@define-color bh_background #262626;
+@define-color bh_background_alt #333333;
+@define-color bh_text #e0d4bc;
+@define-color bh_text_muted #606060;
+@define-color bh_border #5c5c5c;
+@define-color bh_inactive_border rgba(89, 89, 89, 0.667);
+@define-color bh_critical #ff0000;
+@define-color bh_alert #df3320;
+@define-color bh_warning #f3f809;
+@define-color bh_success #32cd32;
+@define-color bh_urgent #d9a27a;
+@define-color bh_accent #33ccff;
+@define-color bh_accent_alt #00ff99;
+@define-color bh_window_border rgba(51, 204, 255, 0.933);
+@define-color bh_window_border_end rgba(0, 255, 153, 0.933);
+@define-color bh_notification_border #5c5c5c;
+@define-color bh_notification_progress rgba(224, 212, 188, 0.188);

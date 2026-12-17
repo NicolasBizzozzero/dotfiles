@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Downloaded cursor themes: ~/.config/bluehour is a real folder, so they
+# never land here, unless stow folded it into a link (see README)
+bluehour/.config/bluehour/cursors/

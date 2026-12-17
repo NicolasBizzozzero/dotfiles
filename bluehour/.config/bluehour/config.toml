@@ -1,0 +1,319 @@
+# BlueHour's configuration: every setting, with its default.
+#
+# BlueHour reads ~/.config/bluehour/config.toml (or $BLUEHOUR_CONFIG). When
+# that file does not exist, it uses this one, which ships with it. Start
+# your own with:
+#
+#   blue_hour config > ~/.config/bluehour/config.toml
+#
+# The watcher service applies this file again a few seconds after you save
+# it. A file with mistakes is reported in its log
+# (`journalctl --user -u bluehour`) and the last good one stays in use.
+# `blue_hour check` lists every mistake at once.
+#
+# Colors are written #rrggbb, or #rrggbbaa with an alpha (00 transparent,
+# ff opaque). Wherever a color goes, you may also write a role's name
+# ("accent"), and either may be followed by / and an alpha factor from 0
+# to 1: "text / 0.5" is the text color at half its opacity.
+
+
+# Where things are. ~ and $VARIABLES are expanded.
+[paths]
+# The current wallpaper. change_wallpaper.sh keeps this link pointing to
+# the image it set.
+wallpaper = "~/.cache/current_wallpaper"
+# BlueHour's state: the generated files under theme/, which programs
+# import, and the last run's summary. BlueHour never deletes these files:
+# waybar and mako refuse to start when a file they import is missing.
+state = "~/.local/state/bluehour"
+# What BlueHour can rebuild: image analyses, the log.
+cache = "~/.cache/bluehour"
+# The cursor themes you downloaded. Not stowed: they stay out of the
+# dotfiles. BlueHour links each one into the icons folder before use.
+cursors = "~/.config/bluehour/cursors"
+# Where programs look for cursor themes.
+icons = "~/.local/share/icons"
+
+
+# How BlueHour runs.
+[run]
+# Seconds between two looks at this file by the watcher service.
+watch_interval = 2.0
+# Seconds a reload command (hyprctl, makoctl, gsettings) may take before
+# it is stopped.
+command_timeout = 5.0
+# A log of every run, kept under 512 KB. Cron throws away what commands
+# print, so this is where an hourly run's problems end up. "" turns it off.
+log_file = "~/.cache/bluehour/bluehour.log"
+
+
+# How the wallpaper's main color is found. The README explains the steps.
+[picker]
+# Below this mean chroma (colorfulness, 0 to 0.37), the image counts as
+# grey and gets the default theme. Black-and-white photos sit near 0.005,
+# muted ones near 0.015, colorful ones above 0.03.
+grey_threshold = 0.02
+# The image is shrunk to this many pixels wide before it is analyzed.
+sample_size = 128
+# The number of colors the image is reduced to.
+palette_size = 12
+# The lightness (0 black, 1 white) the main color should have. Areas far
+# from it count less, so black and white areas rarely win.
+preferred_lightness = 0.6
+
+
+# Every color, by what it is for. The modules below take their colors
+# from these roles, so a change here reaches every program using it.
+# `accent` is replaced by the wallpaper's accent; roles built on it follow.
+[roles]
+# Fixed colors: they never follow the wallpaper.
+background = "#262626"
+background_alt = "#333333"
+text = "#e0d4bc"
+text_muted = "#606060"
+border = "#5c5c5c"
+inactive_border = "#595959aa"
+critical = "#ff0000"
+alert = "#df3320"
+warning = "#f3f809"
+success = "#32cd32"
+# Urgent notifications: fixed, so an alert never looks like decoration.
+urgent = "#d9a27a"
+# The accent, and what follows it.
+accent = "#cba6f7"
+accent_alt = "accent"
+window_border = "accent / 0.933"
+window_border_end = "accent_alt / 0.933"
+notification_border = "accent"
+notification_progress = "accent / 0.188"
+
+
+# The theme used when no accent fits: a grey wallpaper, an override set to
+# "default", `blue_hour reset`, and the files written at install.
+[default]
+# The cursor theme folder name. It is also the fallback when an accent's
+# cursor is not downloaded.
+cursor = "catppuccin-mocha-mauve-cursors"
+
+# Roles the default theme changes, on top of [roles].
+[default.roles]
+accent = "#33ccff"
+accent_alt = "#00ff99"
+window_border = "#33ccffee"
+window_border_end = "#00ff99ee"
+notification_border = "border"
+notification_progress = "text / 0.188"
+
+
+# The accents a wallpaper can pick: the 14 Catppuccin Mocha accents, each
+# with its Catppuccin cursor. For each accent:
+#   color   the accent color;
+#   cursor  the matching cursor theme folder (optional);
+#   auto    whether the picker may choose it (default true). Rosewater and
+#           flamingo are so pale that they read as white, so only
+#           [overrides] chooses them;
+#   [accents.NAME.roles]  roles this accent changes (optional). Here,
+#           accent_alt is the other end of the window border's gradient.
+[accents.rosewater]
+color = "#f5e0dc"
+cursor = "catppuccin-mocha-rosewater-cursors"
+auto = false
+roles = { accent_alt = "#f2cdcd" }
+
+[accents.flamingo]
+color = "#f2cdcd"
+cursor = "catppuccin-mocha-flamingo-cursors"
+auto = false
+roles = { accent_alt = "#f5c2e7" }
+
+[accents.pink]
+color = "#f5c2e7"
+cursor = "catppuccin-mocha-pink-cursors"
+roles = { accent_alt = "#cba6f7" }
+
+[accents.mauve]
+color = "#cba6f7"
+cursor = "catppuccin-mocha-mauve-cursors"
+roles = { accent_alt = "#f5c2e7" }
+
+[accents.red]
+color = "#f38ba8"
+cursor = "catppuccin-mocha-red-cursors"
+roles = { accent_alt = "#eba0ac" }
+
+[accents.maroon]
+color = "#eba0ac"
+cursor = "catppuccin-mocha-maroon-cursors"
+roles = { accent_alt = "#fab387" }
+
+[accents.peach]
+color = "#fab387"
+cursor = "catppuccin-mocha-peach-cursors"
+roles = { accent_alt = "#f9e2af" }
+
+[accents.yellow]
+color = "#f9e2af"
+cursor = "catppuccin-mocha-yellow-cursors"
+roles = { accent_alt = "#fab387" }
+
+[accents.green]
+color = "#a6e3a1"
+cursor = "catppuccin-mocha-green-cursors"
+roles = { accent_alt = "#94e2d5" }
+
+[accents.teal]
+color = "#94e2d5"
+cursor = "catppuccin-mocha-teal-cursors"
+roles = { accent_alt = "#a6e3a1" }
+
+[accents.sky]
+color = "#89dceb"
+cursor = "catppuccin-mocha-sky-cursors"
+roles = { accent_alt = "#74c7ec" }
+
+[accents.sapphire]
+color = "#74c7ec"
+cursor = "catppuccin-mocha-sapphire-cursors"
+roles = { accent_alt = "#89b4fa" }
+
+[accents.blue]
+color = "#89b4fa"
+cursor = "catppuccin-mocha-blue-cursors"
+roles = { accent_alt = "#b4befe" }
+
+[accents.lavender]
+color = "#b4befe"
+cursor = "catppuccin-mocha-lavender-cursors"
+roles = { accent_alt = "#cba6f7" }
+
+
+# Wallpapers whose accent you chose by hand. The key is the image's full
+# path, or a pattern with * and ?; the value is an accent name or
+# "default". The first match wins. `blue_hour pick IMAGE` shows what the
+# picker would choose.
+[overrides]
+# "~/pictures/wallpapers/desktop/misc/sunset.jpg" = "peach"
+# "~/pictures/wallpapers/desktop/minimalist/*" = "default"
+
+
+# The programs BlueHour recolors, one table per kind. In each:
+#   enabled   false leaves the program alone (default true; a kind with no
+#             table is off);
+#   backend   which program. `blue_hour check -v` lists the supported ones;
+#   file      the file name written under paths.state/theme/ (optional);
+#   [KIND.colors]  where each color slot takes its color from. A slot left
+#             out keeps its default, shown in the comments; "" unsets it.
+# Any other key is an option of that kind or program, listed below.
+
+
+# Window borders.
+[window_manager]
+backend = "hyprland"
+# Draw the active border as a gradient from active_border to
+# active_border_end. With false, or both the same, it is one color.
+gradient = true
+# The gradient's angle, in degrees (0 to 359).
+border_angle = 45
+
+[window_manager.colors]
+active_border = "window_border"          # default: "accent"
+active_border_end = "window_border_end"  # default: "accent_alt"
+inactive_border = "inactive_border"      # default: "inactive_border"
+
+
+# The status bar. The file defines one GTK color per role and slot, such
+# as @bh_accent, for Waybar's style.css.
+[status_bar]
+backend = "waybar"
+# Put before every color name, so none clashes with names in style.css.
+prefix = "bh_"
+# Also define every role, not only the slots below.
+export_roles = true
+
+[status_bar.colors]
+# The slots, with their defaults:
+# background = "background"
+# background_alt = "background_alt"
+# text = "text"
+# text_muted = "text_muted"
+# accent = "accent"
+# accent_alt = "accent_alt"
+# border = "border"
+# critical = "critical"
+# warning = "warning"
+# success = "success"
+
+
+# Notifications.
+[notifications]
+backend = "mako"
+# How mako draws the progress bar over the background: over or source.
+progress_operator = "over"
+# The command that makes mako read its config again.
+reload_command = "makoctl reload"
+
+[notifications.colors]
+background = "background"           # default: "background"
+text = "text"                       # default: "text"
+border = "notification_border"      # default: "accent"
+progress = "notification_progress"  # default: "accent / 0.19"
+critical_border = "urgent"          # default: "critical"
+# critical_background = ""          # unset: same as background
+# critical_text = ""                # unset: same as text
+
+
+# The mouse cursor. Its theme comes from the accent (or [default]); this
+# table sets how it is applied.
+[cursor]
+backend = "hyprland"
+# The cursor size, in pixels.
+size = 24
+# Also set the cursor of GTK applications, with gsettings.
+gtk = true
+# The gsettings schema holding cursor-theme and cursor-size.
+gsettings_schema = "org.gnome.desktop.interface"
+
+
+# The terminal's interface colors (cursor, selection, tabs, links). The 16
+# text colors stay in the terminal's own config. Off until kitty.conf
+# includes the file.
+[terminal]
+enabled = false
+backend = "kitty"
+# The process name that receives SIGUSR1 to reload.
+process_name = "kitty"
+
+[terminal.colors]
+# The slots, with their defaults:
+# foreground = "text"
+# background = ""                   # unset: the terminal keeps its own
+# cursor = "accent"
+# cursor_text = "background"
+# selection_foreground = "background"
+# selection_background = "accent"
+# url = "accent"
+# active_border = "accent"
+# inactive_border = "border"
+# active_tab_foreground = "background"
+# active_tab_background = "accent"
+# inactive_tab_foreground = "text_muted"
+# inactive_tab_background = "background_alt"
+
+
+# The application launcher. Off until the rofi theme imports the file.
+[launcher]
+enabled = false
+backend = "rofi"
+# Put before every variable name: @bh-accent.
+prefix = "bh-"
+export_roles = true
+
+
+# The lock screen. Off until hyprlock.conf sources the file; check first
+# that hyprlock still locks when the file is missing.
+[lock_screen]
+enabled = false
+backend = "hyprlock"
+# Put before every variable name: $bh_accent.
+prefix = "bh_"
+export_roles = true
