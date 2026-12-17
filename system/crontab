@@ -5,5 +5,7 @@
 # |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...
 # |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7)
 # |  |  |  |  |
-  1  *  *  *  * XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /home/johnlocke/scripts/ricing/change_wallpaper.sh
+# Every hour: a new wallpaper, then colors to match it (BlueHour, which logs to
+# the journal: journalctl --user -t bluehour)
+  1  *  *  *  * XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /home/johnlocke/scripts/ricing/change_wallpaper.sh && /home/johnlocke/scripts/ricing/change_theme.sh
 

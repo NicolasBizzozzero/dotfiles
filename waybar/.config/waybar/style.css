@@ -1,16 +1,12 @@
-/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
-/* Translucent */
-
-@define-color critical #ff0000; /* critical color */
-@define-color warning #f3f809;  /* warning color */
-@define-color alert   #df3320;
-
-@define-color accent1 #ff7a93;
-@define-color accent2 #b9f27c;
-@define-color accent3 #ff9e64;
-@define-color accent4 #bb9af7;
-@define-color accent5 #e879f9;
-@define-color accent6 #0db9d7;
+/* Every color comes from BlueHour (~/work/projects/BlueHour), as @bh_NAME:
+   one per role of ~/.config/bluehour/config.toml, written to this file.
+   The workspace buttons and the tooltip border follow the wallpaper's accent;
+   the other colors are fixed. Waybar reloads this style when the file
+   changes ("reload_style_on_change" in config). If the file is missing,
+   Waybar does not start: ~/.config/bluehour/restore-missing.sh, run by
+   Hyprland before Waybar, puts the default one back. A plain path, not
+   url("file://..."): Waybar watches only the imports it can find on disk. */
+@import "/home/johnlocke/.local/state/bluehour/theme/waybar.css";
 
 * {
 font-family: "JetBrainsMono Nerd Font";
@@ -22,8 +18,8 @@ font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
 }
 
 window#waybar {
-    background-color: rgba(0,0,0,0.85);
-    color: #ffffff;
+    background-color: @bh_bar_background;
+    color: @bh_bar_text;
     transition-property: background-color;
     transition-duration: .5s;
     border-radius: 0px;
@@ -34,16 +30,16 @@ window#waybar.hidden {
 }
 
 tooltip {
-    background: rgba(30, 30, 46, 0.95);
+    background: @bh_tooltip_background;
     border-radius: 0px;
     border-width: 2px;
     border-style: solid;
-    border-color: #11111b;
+    border-color: @bh_tooltip_border;
 }
 
 #workspaces button {
     background-color: transparent;
-    color: #ffffff;
+    color: @bh_bar_text;
     box-shadow: none;
 	text-shadow: none;
     padding: 4px;
@@ -52,24 +48,24 @@ tooltip {
 
 #workspaces button.active {
     background-color: transparent;
-    color: @accent1;
+    color: @bh_workspace_active;
     padding-left: 4px;
     padding-right: 4px;
 }
 
 #workspaces button:hover {
-    background: rgba(0, 0, 0, 0.05);
-	color: @accent3;
+    background: @bh_workspace_hover_background;
+	color: @bh_workspace_hover;
 }
 
 #workspaces button.focused {
-    background-color: #bbccdd;
-    color: @accent2;
+    background-color: @bh_workspace_focused_background;
+    color: @bh_workspace_focused;
     /* box-shadow: inset 0 -3px #ffffff; */
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+    background-color: @bh_workspace_urgent_background;
 }
 
 #battery,
@@ -111,7 +107,7 @@ tooltip {
 #custom-power { padding-left: 7px; padding-right: 6px; }
 
 #battery {
-    color: @accent2;
+    color: @bh_bar_battery;
 }
 
 /* #battery.charging {
@@ -121,13 +117,13 @@ tooltip {
 
 @keyframes blink {
     to {
-        background-color: #ffffff;
-        color: #333333;
+        background-color: @bh_bar_text;
+        color: @bh_background_alt;
     }
 }
 
 #battery.critical:not(.charging) {
-    color: @critical;
+    color: @bh_critical;
 	animation-name: blink;
 	animation-duration: 3.0s;
 	animation-timing-function: steps(12);
@@ -136,61 +132,61 @@ tooltip {
 }
 
 label:focus {
-    background-color: #000000;
+    background-color: @bh_bar_focus_background;
 }
 
 #cpu {
-    color: @accent1;
+    color: @bh_bar_cpu;
 }
 
 #memory {
-    color: @accent3;
+    color: @bh_bar_memory;
 }
 
 #custom-backlight {
-    color: @warning;
+    color: @bh_bar_backlight;
 }
 
 #bluetooth {
-    color: #7aa2f7;
+    color: @bh_bar_bluetooth;
 }
 
 #bluetooth.off,
 #bluetooth.disabled {
-    color: #606060;
+    color: @bh_text_muted;
 }
 
 #custom-microphone {
-    color: #c19a6b; /* brown */
+    color: @bh_bar_microphone; /* brown */
 }
 
 #custom-microphone.muted {
-    color: #606060;
+    color: @bh_text_muted;
 }
 
 #network {
-    color: #73daca;
+    color: @bh_bar_network;
 }
 
 #network.disconnected {
-    color: @alert;
+    color: @bh_alert;
 }
 
 #pulseaudio {
-    color: @accent5;
+    color: @bh_bar_audio;
 }
 
 #custom-printer {
-    color: @accent4;
+    color: @bh_bar_printer;
 }
 
 #custom-printer.problem {
-    background-color: @alert;
-    color: #ffffff;
+    background-color: @bh_alert;
+    color: @bh_bar_text;
 }
 
 #custom-power {
-    color: #cc3436;
+    color: @bh_bar_power;
 }
 
 /* The center modules, all the same gap apart. The ring and the cat at both
@@ -241,31 +237,31 @@ label:focus {
     /* The same gap to the time as the assistant's to the weather */
     padding-left: 6px;
     padding-right: 6px;
-    color: #606060;
+    color: @bh_text_muted;
 }
 
 #custom-cat.on {
-    color: @accent3;
+    color: @bh_bar_cat;
 }
 
 #custom-mail.problem {
-    color: #606060;
+    color: @bh_text_muted;
 }
 
 #custom-temperature {
-    color: @accent6;
+    color: @bh_bar_temperature;
 }
 
 
 #custom-claude {
-    color: #32cd32;
+    color: @bh_bar_claude;
 }
 
 /* vocal-assistant: its icon inside a ring, the same in every state. While it
    listens, a bright arc goes around the ring: GTK can't rotate a label, but it
    animates border colors */
-@define-color assistant #87cefa;
-@define-color assistant-dim alpha(#87cefa, 0.2);
+@define-color assistant @bh_bar_assistant;
+@define-color assistant-dim alpha(@bh_bar_assistant, 0.2);
 
 #custom-vocal-assistant {
     color: @assistant;
@@ -316,8 +312,8 @@ label:focus {
 }
 
 #custom-vocal-assistant.stopped {
-    color: #606060;
-    border-color: alpha(#606060, 0.5);
+    color: @bh_text_muted;
+    border-color: alpha(@bh_text_muted, 0.5);
 }
 
 #custom-vocal-assistant.starting,
@@ -334,13 +330,13 @@ label:focus {
 }
 
 #custom-vocal-assistant.mic_problem {
-    color: @warning;
-    border-color: @warning;
+    color: @bh_warning;
+    border-color: @bh_warning;
 }
 
 #custom-vocal-assistant.failed {
-    color: @alert;
-    border-color: @alert;
+    color: @bh_alert;
+    border-color: @bh_alert;
 }
 
 @keyframes assistant-breathe {
@@ -358,9 +354,9 @@ label:focus {
 }
 
 #custom-media {
-    color: #ffffff;
+    color: @bh_bar_text;
 }
 
 #custom-media.paused {
-    color: #606060;
+    color: @bh_text_muted;
 }

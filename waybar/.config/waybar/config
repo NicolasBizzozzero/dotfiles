@@ -1,4 +1,7 @@
 {
+    // Reload style.css when it or a file it imports changes: BlueHour's
+    // colors (~/.local/state/bluehour/theme/waybar.css) change every hour
+    "reload_style_on_change": true,
     "layer": "top",
     "position": "top",
     "exclusive": true,

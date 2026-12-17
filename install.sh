@@ -78,9 +78,8 @@ PY
 # The color files Hyprland, Waybar and mako take from BlueHour
 # (~/work/projects/BlueHour). Waybar and mako refuse to start when one is
 # missing: start from the default theme's, which BlueHour replaces once
-# installed
-mkdir -p ~/.local/state/bluehour/theme
-cp -n ~/.config/bluehour/defaults/* ~/.local/state/bluehour/theme/
+# installed. Hyprland runs the same script before starting them
+~/.config/bluehour/restore-missing.sh
 
 # Services
 systemctl --user daemon-reload

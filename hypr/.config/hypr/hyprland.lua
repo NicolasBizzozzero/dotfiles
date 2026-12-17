@@ -25,11 +25,23 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 -- Electron apps (Discord, TUXEDO Control Center) draw natively on Wayland,
 -- not through XWayland, also when started from rofi
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
--- Cursor: Catppuccin Mocha Mauve, in ~/.local/share/icons (installed by install.sh)
-hl.env("HYPRCURSOR_THEME", "catppuccin-mocha-mauve-cursors")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "catppuccin-mocha-mauve-cursors")
-hl.env("XCURSOR_SIZE", "24")
+-- Colors and cursor from BlueHour (~/work/projects/BlueHour), which matches
+-- them to the wallpaper and changes them while Hyprland runs. pcall: a
+-- missing or broken file falls back to the values written here (the default
+-- theme), so Hyprland always starts
+local function bluehour(name)
+    local ok, values = pcall(dofile, os.getenv("HOME") .. "/.local/state/bluehour/theme/" .. name)
+    return (ok and type(values) == "table") and values or {}
+end
+local theme, cursor = bluehour("hyprland.lua"), bluehour("cursor.lua")
+-- Cursor: a Catppuccin Mocha theme, Mauve by default, from
+-- ~/.config/bluehour/cursors (linked into ~/.local/share/icons)
+local cursor_theme = cursor.theme or "catppuccin-mocha-mauve-cursors"
+local cursor_size = tostring(cursor.size or 24)
+hl.env("HYPRCURSOR_THEME", cursor_theme)
+hl.env("HYPRCURSOR_SIZE", cursor_size)
+hl.env("XCURSOR_THEME", cursor_theme)
+hl.env("XCURSOR_SIZE", cursor_size)
 
 -- Touchpad ignored while keys are pressed (palm rejection), except in cat mode
 local touchpad_disable_while_typing = true
@@ -70,8 +82,8 @@ hl.config({
         border_size = 1,
         layout = "dwindle",
         col = {
-            active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border = theme.active_border or { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
+            inactive_border = theme.inactive_border or "rgba(595959aa)",
         },
     },
 
@@ -248,8 +260,13 @@ end
 
 -- 6. AUTOSTART
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("mako")
+    -- Waybar and mako do not start without BlueHour's color files: put back
+    -- the default ones first if they were deleted. Waybar gets its style's
+    -- real path: given stow's relative link, Waybar 0.16 looks for the link's
+    -- target from its own working folder, finds nothing, and so never
+    -- reloads the style when BlueHour's colors change
+    hl.exec_cmd('/home/johnlocke/.config/bluehour/restore-missing.sh; exec waybar -s "$(readlink -f /home/johnlocke/.config/waybar/style.css)"')
+    hl.exec_cmd("/home/johnlocke/.config/bluehour/restore-missing.sh; exec mako")
     -- Bluetooth back on if it was on: BlueZ fails to do it at boot
     hl.exec_cmd("/home/johnlocke/.config/waybar/scripts/bluetooth.sh restore")
     hl.exec_cmd("/home/johnlocke/scripts/ricing/change_wallpaper.sh")

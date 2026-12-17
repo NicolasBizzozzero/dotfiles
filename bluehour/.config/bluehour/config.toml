@@ -7,8 +7,8 @@
 #   blue_hour config > ~/.config/bluehour/config.toml
 #
 # The watcher service applies this file again a few seconds after you save
-# it. A file with mistakes is reported in its log
-# (`journalctl --user -u bluehour`) and the last good one stays in use.
+# it. A file with mistakes is reported in the journal
+# (`journalctl --user -t bluehour`) and the last good one stays in use.
 # `blue_hour check` lists every mistake at once.
 #
 # Colors are written #rrggbb, or #rrggbbaa with an alpha (00 transparent,
@@ -26,7 +26,7 @@ wallpaper = "~/.cache/current_wallpaper"
 # import, and the last run's summary. BlueHour never deletes these files:
 # waybar and mako refuse to start when a file they import is missing.
 state = "~/.local/state/bluehour"
-# What BlueHour can rebuild: image analyses, the log.
+# What BlueHour can rebuild: image analyses.
 cache = "~/.cache/bluehour"
 # The cursor themes you downloaded. Not stowed: they stay out of the
 # dotfiles. BlueHour links each one into the icons folder before use.
@@ -42,9 +42,14 @@ watch_interval = 2.0
 # Seconds a reload command (hyprctl, makoctl, gsettings) may take before
 # it is stopped.
 command_timeout = 5.0
-# A log of every run, kept under 512 KB. Cron throws away what commands
-# print, so this is where an hourly run's problems end up. "" turns it off.
-log_file = "~/.cache/bluehour/bluehour.log"
+# Send the log of every run (cron's, the watcher's, the commands you type)
+# to the systemd journal, under the name "bluehour". Cron throws away what
+# commands print, so this is where an hourly run's problems end up. The
+# journal stores it in /var/log/journal and rotates it:
+#     journalctl --user -t bluehour      every run
+#     journalctl --user -u bluehour      the watcher only
+# false: the terminal only.
+journal = true
 
 
 # How the wallpaper's main color is found. The README explains the steps.
@@ -86,6 +91,35 @@ window_border = "accent / 0.933"
 window_border_end = "accent_alt / 0.933"
 notification_border = "accent"
 notification_progress = "accent / 0.188"
+# The status bar. Waybar gets every role, as @bh_NAME, so its style sheet
+# keeps no color of its own. The workspace buttons and the tooltip border
+# follow the accent; everything else is fixed.
+bar_background = "#000000d9"
+bar_text = "#ffffff"
+bar_focus_background = "#000000"
+tooltip_background = "#1e1e2ef2"
+tooltip_border = "accent"
+workspace_active = "accent"
+workspace_hover = "accent_alt"
+workspace_hover_background = "#0000000d"
+workspace_focused = "#b9f27c"
+workspace_focused_background = "#bbccdd"
+workspace_urgent_background = "#eb4d4b"
+# One color per module of the bar.
+bar_cpu = "#ff7a93"
+bar_memory = "#ff9e64"
+bar_battery = "#b9f27c"
+bar_backlight = "warning"
+bar_network = "#73daca"
+bar_audio = "#e879f9"
+bar_printer = "#bb9af7"
+bar_temperature = "#0db9d7"
+bar_bluetooth = "#7aa2f7"
+bar_microphone = "#c19a6b"
+bar_cat = "#ff9e64"
+bar_power = "#cc3436"
+bar_claude = "success"
+bar_assistant = "#87cefa"
 
 
 # The theme used when no accent fits: a grey wallpaper, an override set to
@@ -103,6 +137,11 @@ window_border = "#33ccffee"
 window_border_end = "#00ff99ee"
 notification_border = "border"
 notification_progress = "text / 0.188"
+# Waybar's workspace buttons and tooltip border, as they were before
+# BlueHour.
+tooltip_border = "#11111b"
+workspace_active = "#ff7a93"
+workspace_hover = "#ff9e64"
 
 
 # The accents a wallpaper can pick: the 14 Catppuccin Mocha accents, each
