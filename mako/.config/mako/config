@@ -1,35 +1,39 @@
-# --- Mako Config (Catppuccin Mocha, square like waybar) ---
+# --- Mako Config: small, warm grey, one light beige for all text ---
 
 # Appearance
 font=JetBrainsMono Nerd Font 10
-background-color=#1e1e2ef2
-text-color=#cdd6f4
-border-color=#89b4fa
-border-size=2
-border-radius=0
-progress-color=over #89b4fa40
+# A warm dark grey, a little lighter than black
+background-color=#2b2926f2
+# One colour for all text: a light beige, softer on the eyes than white
+text-color=#e0d4bc
+border-color=#6b645a
+border-size=1
+border-radius=2
+progress-color=over #e0d4bc30
 icons=1
-max-icon-size=40
+max-icon-size=24
 format=<b>%s</b>\n%b
 
-# Layout
-width=340
+# Layout: small. A longer text wraps onto the next lines, up to the height;
+# mako cannot scroll text sideways
+width=260
 height=120
-margin=12
-padding=14,16
+margin=8
+padding=6,10
 
 # Positioning
 layer=overlay
 anchor=top-right
 
-# Behavior
+# Behavior: nothing stays on screen. A notification that went away is back
+# with `makoctl restore`
 default-timeout=5000
 ignore-timeout=1
 
-# Urgent notifications stay until dismissed
+# Urgent ones (a nightly job that failed) stay a little longer
 [urgency=critical]
-border-color=#fab387
-default-timeout=0
+border-color=#d9a27a
+default-timeout=10000
 
 # Volume (waybar/scripts/pulseaudio.sh): one line, the progress bar shows the level
 [app-name=Volume]
